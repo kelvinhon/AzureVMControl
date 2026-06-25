@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AzureVMControl</AssemblyName>
+    <RootNamespace>AzureVMControl</RootNamespace>
+    <Version>1.2.0</Version>
+    <Authors>AzureVMControl</Authors>
+    <Description>Azure Virtual Machine Control Panel</Description>
+    <ApplicationIcon>images.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <!-- ── NuGet packages ─────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.12.1" />
+    <PackageReference Include="Azure.ResourceManager" Version="1.13.0" />
+    <PackageReference Include="Azure.ResourceManager.Compute" Version="1.6.0" />
+    <PackageReference Include="Azure.ResourceManager.Resources" Version="1.9.1" />
+    <PackageReference Include="Google.Apis.Drive.v3" Version="1.68.0.3490" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3179.45" />
+  </ItemGroup>
+
+  <!-- ── WinForms form metadata ─────────────────────────────────────────── -->
+  <!--
+    SubType=Form   → Visual Studio recognises the file as a WinForms form and
+                     shows it in the designer.
+    DependentUpon  → Nests the Designer/resx files under the parent form in
+                     Solution Explorer.
+  -->
+  <ItemGroup>
+    <Compile Update="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\ConfigurationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ConfigurationForm.Designer.cs">
+      <DependentUpon>ConfigurationForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\ConfigurationForm.resx">
+      <DependentUpon>ConfigurationForm.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\GoogleLoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\GoogleLoginForm.Designer.cs">
+      <DependentUpon>GoogleLoginForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\GoogleLoginForm.resx">
+      <DependentUpon>GoogleLoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- ── Static content ────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="images.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
